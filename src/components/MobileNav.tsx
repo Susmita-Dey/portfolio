@@ -37,7 +37,7 @@ export function MobileNav() {
         <SheetTrigger asChild>
           <Button
             variant="ghost"
-            className="mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 lg:hidden"
+            className="mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent lg:hidden"
           >
             <svg
               strokeWidth="1.5"
@@ -76,7 +76,7 @@ export function MobileNav() {
             href="/"
             className="flex items-center"
             onClick={() => {
-              setOpen(true);
+              setOpen(false);
             }}
           >
             <span className="text-base tracking-tight font-semibold light:text-neutral-900 mb-4 sm:mb-0">
@@ -85,25 +85,20 @@ export function MobileNav() {
           </Link>
           <div className="my-4 h-[calc(100vh-8rem)] pb-10">
             <div className="flex flex-col space-y-2 justify-start items-start text-left">
-              <TransitionLink href="/" label="Home" />
-              <TransitionLink href="/about" label="About" />
-              <TransitionLink href="/work" label="Work" />
-              <TransitionLink href="/services" label="Services" />
-              {/* <TransitionLink href="/blogs" label="Blogs" /> */}
-              <TransitionLink
-                href="https://susmitadey.hashnode.dev/"
-                label="Blogs"
-              />
-              {/* <TransitionLink href="/products" label="Freebies" /> */}
-              <TransitionLink href="/contact" label="Contact" />
+              <TransitionLink href="/" label="Home" onNavigate={() => setOpen(false)} />
+              <TransitionLink href="/about" label="About" onNavigate={() => setOpen(false)} />
+              <TransitionLink href="/work" label="Work" onNavigate={() => setOpen(false)} />
+              <TransitionLink href="/services" label="Services" onNavigate={() => setOpen(false)} />
+              <TransitionLink href="/blogs" label="Blogs" onNavigate={() => setOpen(false)} />
+              <TransitionLink href="/contact" label="Contact" onNavigate={() => setOpen(false)} />
             </div>
           </div>
         </SheetContent>
       </Sheet>
       <div className="flex flex-row justify-between items-center gap-4 w-full">
-        <h1 className="text-xl tracking-tight font-semibold light:text-neutral-900 sm:mb-0">
+        <div className="text-xl tracking-tight font-semibold light:text-neutral-900 sm:mb-0">
           <Link href="/">susmita.</Link>
-        </h1>
+        </div>
         <div className="flex flex-row justify-end space-x-2">
           <ModeToggle />
           <Link

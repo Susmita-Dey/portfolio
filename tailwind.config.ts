@@ -26,6 +26,13 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
+        display: ["var(--font-display)", ...defaultTheme.fontFamily.sans],
+        serif: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
+        mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
+        signature: ["var(--font-signature)", "cursive"],
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(#32A5D3)",
         "gradient-conic": "conic-gradient(from 180deg at 50% 50%, #32A5D3)",

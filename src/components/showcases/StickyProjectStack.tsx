@@ -72,7 +72,7 @@ const Card = ({
             src={project.thumbnailUrl}
             alt={project.title}
             fill
-            className="object-cover transition-transform duration-[1500ms] group-hover:scale-110"
+            className="object-cover transition-transform [transition-duration:1500ms] group-hover:scale-110"
           />
           {/* Heavy gradient to ensure text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80" />

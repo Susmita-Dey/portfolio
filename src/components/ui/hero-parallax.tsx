@@ -103,7 +103,7 @@ export const Header = () => {
       </h1>
       <p className="max-w-2xl text-base md:text-xl mt-8 text-neutral-600 dark:text-neutral-200 leading-relaxed font-light">
         I build scalable, high-performance applications that drive global conversions. 
-        Explore a curated gallery of products I've engineered from the ground up, blending 
+        Explore a curated gallery of products I&apos;ve engineered from the ground up, blending 
         cutting-edge technology with award-winning design.
       </p>
       <Link href="/work">

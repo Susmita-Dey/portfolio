@@ -28,11 +28,11 @@ export const AnimatedTooltip = ({ items }: { items: Person[] }) => {
       {items.map((item, idx) => (
         <div
           className="-mr-4 relative group"
-          key={Number(item._id)}
+          key={item._id || idx}
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}
         >
-          {hoveredIndex === Number(item._id) && (
+          {hoveredIndex === idx && (
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.6 }}
               animate={{

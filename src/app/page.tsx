@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import ExperienceSection from "@/components/ExperienceSection";
 import HeroSection from "@/components/HeroSection";
 import LogoSlider from "@/components/LogoSlider";
@@ -6,9 +7,15 @@ import { skillsStack } from "@/lib/data";
 import dynamic from "next/dynamic";
 
 const ProjectsSection = dynamic(() => import("@/components/ProjectsSection"));
-const TestimonialSection = dynamic(() => import("@/components/TestimonialSection"));
+const TestimonialSection = dynamic(
+  () => import("@/components/TestimonialSection")
+);
 const Process = dynamic(() => import("@/components/Process"));
 const HomePageContact = dynamic(() => import("@/components/HomePageContact"));
+
+const SectionFallback = () => (
+  <div className="w-full h-[360px] rounded-2xl bg-neutral-100/50 dark:bg-neutral-900/50 animate-pulse my-8" />
+);
 
 const HomePage = () => {
   return (
@@ -17,8 +24,12 @@ const HomePage = () => {
       <LogoSlider />
       <SkillsSection data={skillsStack} />
       <ExperienceSection />
-      <ProjectsSection />
-      <TestimonialSection />
+      <Suspense fallback={<SectionFallback />}>
+        <ProjectsSection />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <TestimonialSection />
+      </Suspense>
       <Process />
       <HomePageContact />
     </main>

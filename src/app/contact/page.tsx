@@ -41,55 +41,79 @@ const ContactPage = () => {
     setFormData((prevState) => ({ ...prevState, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setPending(true);
 
-    await sendEmail(new FormData(e.target as HTMLFormElement));
     try {
-      // Send email
-      // Show success toast
+      const result = await sendEmail(new FormData(e.currentTarget));
+      if (!result.ok) {
+        toast({
+          variant: "destructive",
+          title: "Error sending email",
+          description:
+            result.error ||
+            "Kindly shoot an email directly to susmitadeybusiness@gmail.com.",
+        });
+        return;
+      }
+
       toast({
         title: "Email sent successfully!",
-        description: "We'll get back to you as soon as possible!",
+        description: "I'll get back to you as soon as possible!",
       });
-    } catch (error) {
-      // Show error toast
+      setFormData({
+        name: "",
+        email: "",
+        location: "",
+        price: "",
+        company: "",
+        message: "",
+      });
+    } catch {
       toast({
         variant: "destructive",
         title: "Error sending email",
-        description: "Kindly shoot an email to report us!",
+        description:
+          "Kindly shoot an email directly to susmitadeybusiness@gmail.com.",
       });
+    } finally {
+      setPending(false);
     }
-    setPending(false);
-    setFormData({
-      name: "",
-      email: "",
-      location: "",
-      price: "",
-      company: "",
-      message: "",
-    });
   };
 
   return (
-    <section className="w-full min-h-screen my-5 md:mx-6 flex justify-center items-center">
+    <section className="relative w-full max-w-7xl mx-auto px-4 md:px-8 min-h-screen pt-28 pb-16 flex justify-center items-center overflow-x-clip">
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="blue" />
       <Toaster />
-      <div className="flex md:flex-row flex-col px-4 w-full justify-between items-center md:gap-0 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-12 w-full items-start gap-10 md:gap-12">
         {/* left side */}
-        <div className="flex flex-col w-full space-y-4 px-6">
-          <h2 className="text-3xl font-medium">
-            Let&apos;s build an awesome project together!
-          </h2>
+        <div className="md:col-span-7 flex flex-col w-full space-y-4">
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Let&apos;s build an{" "}
+            <span className="text-primary font-serif italic font-normal">
+              awesome project
+            </span>{" "}
+            together!
+          </h1>
           <form
-            className="flex flex-col space-y-6 py-6"
+            className="flex flex-col space-y-5 pt-4"
             onSubmit={handleSubmit}
           >
-            <div className="flex md:flex-row md:gap-4 max-w-full flex-col gap-6">
-              <div className="flex flex-col space-y-3 md:w-72">
-                <Label>Your name</Label>
+            {/* Honeypot field for spam bots */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              aria-hidden="true"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <div className="flex flex-col space-y-2">
+                <Label htmlFor="contact-name">Your name *</Label>
                 <Input
+                  id="contact-name"
                   type="text"
                   name="name"
                   placeholder="John Doe"
@@ -99,9 +123,10 @@ const ContactPage = () => {
                   required
                 />
               </div>
-              <div className="flex flex-col space-y-3 md:w-72">
-                <Label>Your email</Label>
+              <div className="flex flex-col space-y-2">
+                <Label htmlFor="contact-email">Your email *</Label>
                 <Input
+                  id="contact-email"
                   type="email"
                   name="email"
                   placeholder="john@doe.com"
@@ -112,51 +137,54 @@ const ContactPage = () => {
                 />
               </div>
             </div>
-            <div className="flex md:flex-row md:gap-4 max-w-full flex-col gap-6">
-              <div className="flex flex-col space-y-3 md:w-72">
-                <Label>Your location</Label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <div className="flex flex-col space-y-2">
+                <Label htmlFor="contact-location">Your location</Label>
                 <Input
+                  id="contact-location"
                   type="text"
                   name="location"
                   placeholder="Kolkata, India"
                   className="w-full"
                   value={formData.location}
                   onChange={handleChange}
-                  required
                 />
               </div>
-              <div className="flex flex-col space-y-3 md:w-72">
-                <Label>Your budget range (mention currency)</Label>
+              <div className="flex flex-col space-y-2">
+                <Label htmlFor="contact-price">
+                  Budget range (optional)
+                </Label>
                 <Input
+                  id="contact-price"
                   type="text"
                   name="price"
-                  placeholder="$500 USD"
+                  placeholder="$1,500 USD"
                   className="w-full"
                   value={formData.price}
                   onChange={handleChange}
-                  required
                 />
               </div>
             </div>
-            <div className="flex flex-col space-y-3">
-              <Label>Your company</Label>
+            <div className="flex flex-col space-y-2">
+              <Label htmlFor="contact-company">Your company (optional)</Label>
               <Input
+                id="contact-company"
                 type="text"
                 name="company"
                 placeholder="ABC Company"
-                className="md:w-[89%]"
+                className="w-full"
                 value={formData.company}
                 onChange={handleChange}
-                required
               />
             </div>
-            <div className="flex flex-col space-y-3">
-              <Label>Your message</Label>
+            <div className="flex flex-col space-y-2">
+              <Label htmlFor="contact-message">Your message *</Label>
               <Textarea
+                id="contact-message"
                 name="message"
-                placeholder="Your message"
+                placeholder="Tell me about your project, role, or timeline..."
                 rows={5}
-                className="md:w-[89%]"
+                className="w-full"
                 value={formData.message}
                 onChange={handleChange}
                 required
@@ -165,17 +193,18 @@ const ContactPage = () => {
             <Button
               disabled={pending}
               type="submit"
-              className="w-32 font-bold text-balance text-base hover:bg-purple-600"
+              className="w-36 font-bold text-balance text-base hover:bg-purple-600"
             >
               {pending ? "Sending..." : "Send"}{" "}
               <GiPaperPlane className="mx-1 text-xl opacity-70 transition-all hover:translate-x-1 hover:-translate-y-1" />
             </Button>
           </form>
         </div>
-        <Separator orientation="vertical" className="block h-full" />
         {/* right side */}
-        <div className="flex flex-col w-full px-6">
-          <h2 className="text-3xl font-medium pb-10">Get in touch.</h2>
+        <div className="md:col-span-5 flex flex-col w-full md:border-l md:border-black/10 md:dark:border-white/10 md:pl-10">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight pb-8">
+            Get in touch.
+          </h2>
           <div className="flex flex-col text-xl space-y-4">
             <span className="flex flex-col space-y-2">
               <span className="flex flex-row">
@@ -200,18 +229,6 @@ const ContactPage = () => {
                 </span>
               </span>
             </span>
-{/*             <Separator />
-            <span className="flex flex-col space-y-2">
-              <span className="flex flex-row">
-                <MdCall className="mt-0.5 text-2xl mr-1" /> Call Us
-              </span>
-              <Link
-                href="https://wa.me/+919641750345"
-                className="text-neutral-500 text-lg hover:underline hover:underline-offset-2 hover:text-inherit"
-              >
-                +91 96417 50345
-              </Link>
-            </span> */}
             <Separator />
             <span className="flex flex-col space-y-2">
               <span className="flex flex-row">

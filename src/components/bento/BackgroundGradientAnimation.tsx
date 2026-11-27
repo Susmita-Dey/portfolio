@@ -34,50 +34,65 @@ export const BackgroundGradientAnimation = ({
   containerClassName?: string;
 }) => {
   const interactiveRef = useRef<HTMLDivElement>(null);
+  const curRef = useRef({ x: 0, y: 0 });
+  const targetRef = useRef({ x: 0, y: 0 });
+  const rafRef = useRef<number | null>(null);
 
-  const [curX, setCurX] = useState(0);
-  const [curY, setCurY] = useState(0);
-  const [tgX, setTgX] = useState(0);
-  const [tgY, setTgY] = useState(0);
   useEffect(() => {
-    document.body.style.setProperty(
-      "--gradient-background-start",
-      gradientBackgroundStart
-    );
-    document.body.style.setProperty(
-      "--gradient-background-end",
-      gradientBackgroundEnd
-    );
-    document.body.style.setProperty("--first-color", firstColor);
-    document.body.style.setProperty("--second-color", secondColor);
-    document.body.style.setProperty("--third-color", thirdColor);
-    document.body.style.setProperty("--fourth-color", fourthColor);
-    document.body.style.setProperty("--fifth-color", fifthColor);
-    document.body.style.setProperty("--pointer-color", pointerColor);
-    document.body.style.setProperty("--size", size);
-    document.body.style.setProperty("--blending-value", blendingValue);
+    const props: [string, string][] = [
+      ["--gradient-background-start", gradientBackgroundStart],
+      ["--gradient-background-end", gradientBackgroundEnd],
+      ["--first-color", firstColor],
+      ["--second-color", secondColor],
+      ["--third-color", thirdColor],
+      ["--fourth-color", fourthColor],
+      ["--fifth-color", fifthColor],
+      ["--pointer-color", pointerColor],
+      ["--size", size],
+      ["--blending-value", blendingValue],
+    ];
+    props.forEach(([k, v]) => document.body.style.setProperty(k, v));
+
+    return () => {
+      props.forEach(([k]) => document.body.style.removeProperty(k));
+    };
+  }, [
+    gradientBackgroundStart,
+    gradientBackgroundEnd,
+    firstColor,
+    secondColor,
+    thirdColor,
+    fourthColor,
+    fifthColor,
+    pointerColor,
+    size,
+    blendingValue,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
   }, []);
 
-  useEffect(() => {
-    function move() {
-      if (!interactiveRef.current) {
-        return;
-      }
-      setCurX(curX + (tgX - curX) / 20);
-      setCurY(curY + (tgY - curY) / 20);
-      interactiveRef.current.style.transform = `translate(${Math.round(
-        curX
-      )}px, ${Math.round(curY)}px)`;
-    }
-
-    move();
-  }, [tgX, tgY]);
-
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (interactiveRef.current) {
-      const rect = interactiveRef.current.getBoundingClientRect();
-      setTgX(event.clientX - rect.left);
-      setTgY(event.clientY - rect.top);
+    if (!interactiveRef.current) return;
+    const rect = interactiveRef.current.getBoundingClientRect();
+    targetRef.current.x = event.clientX - rect.left;
+    targetRef.current.y = event.clientY - rect.top;
+
+    if (rafRef.current === null) {
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        if (!interactiveRef.current) return;
+        curRef.current.x += (targetRef.current.x - curRef.current.x) / 20;
+        curRef.current.y += (targetRef.current.y - curRef.current.y) / 20;
+        interactiveRef.current.style.transform = `translate(${Math.round(
+          curRef.current.x
+        )}px, ${Math.round(curRef.current.y)}px)`;
+      });
     }
   };
 

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, memo } from "react";
+import { useEffect, useMemo, useRef, useState, memo } from "react";
 import { Color, Scene, Fog, PerspectiveCamera, Vector3 } from "three";
 import ThreeGlobe from "three-globe";
 import { useThree, Canvas, extend } from "@react-three/fiber";
@@ -85,13 +85,32 @@ export const Globe = memo(function Globe({ globeConfig, data }: WorldProps) {
     ...globeConfig,
   };
 
-  // Initialize globe only once
+  // Initialize globe only once and dispose on unmount
   useEffect(() => {
-    if (!globeRef.current && groupRef.current) {
+    const group = groupRef.current;
+    if (!globeRef.current && group) {
       globeRef.current = new ThreeGlobe();
-      (groupRef.current as any).add(globeRef.current);
+      (group as any).add(globeRef.current);
       setIsInitialized(true);
     }
+
+    return () => {
+      const globe = globeRef.current;
+      if (globe && group) {
+        (group as any).remove(globe);
+        globe.traverse((obj: any) => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            if (Array.isArray(obj.material)) {
+              obj.material.forEach((m: any) => m.dispose());
+            } else {
+              obj.material.dispose();
+            }
+          }
+        });
+        globeRef.current = null;
+      }
+    };
   }, []);
 
   // Build material when globe is initialized or when relevant props change
@@ -242,30 +261,38 @@ export function WebGLRendererConfig() {
     gl.setPixelRatio(window.devicePixelRatio);
     gl.setSize(size.width, size.height);
     gl.setClearColor(0xffaaff, 0);
-  }, []);
+  }, [gl, size.width, size.height]);
 
   return null;
 }
 
+const LEFT_LIGHT_POS = new Vector3(-400, 100, 400);
+const TOP_LIGHT_POS = new Vector3(-200, 500, 200);
+
 export const World = memo(function World(props: WorldProps) {
   const { globeConfig } = props;
-  const scene = new Scene();
-  scene.fog = new Fog(0xffffff, 400, 2000);
+  const { scene, camera } = useMemo(() => {
+    const s = new Scene();
+    s.fog = new Fog(0xffffff, 400, 2000);
+    const c = new PerspectiveCamera(50, aspect, 180, 1800);
+    return { scene: s, camera: c };
+  }, []);
+
   return (
-    <Canvas scene={scene} camera={new PerspectiveCamera(50, aspect, 180, 1800)}>
+    <Canvas scene={scene} camera={camera}>
       <WebGLRendererConfig />
       <ambientLight color={globeConfig.ambientLight} intensity={0.6} />
       <directionalLight
         color={globeConfig.directionalLeftLight}
-        position={new Vector3(-400, 100, 400)}
+        position={LEFT_LIGHT_POS}
       />
       <directionalLight
         color={globeConfig.directionalTopLight}
-        position={new Vector3(-200, 500, 200)}
+        position={TOP_LIGHT_POS}
       />
       <pointLight
         color={globeConfig.pointLight}
-        position={new Vector3(-200, 500, 200)}
+        position={TOP_LIGHT_POS}
         intensity={0.8}
       />
       <Globe {...props} />

@@ -13,7 +13,7 @@ const Skeleton = ({ children }: { children: React.ReactNode }) => (
 const TestimonialSection = async () => {
   const testimonials: Testimonial[] = await getTestimonialsData();
   return (
-    <section className="flex-col w-full my-10 dark:bg-dot-white/[0.1] bg-dot-black/[0.2] relative flex items-center justify-center">
+    <section className="flex-col w-full my-10 py-12 px-4 rounded-2xl dark:bg-dot-white/[0.2] bg-dot-black/[0.2] relative flex items-center justify-center">
       <h2 className="text-3xl sm:text-5xl font-bold py-4">
         What they are saying about me...
       </h2>

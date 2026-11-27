@@ -15,7 +15,7 @@ export function WobbleCardDemo() {
         <div className="max-w-xs">
           <Link
             className="hover:underline hover:underline-offset-2"
-            href="/work/web-dev"
+            href="/work"
           >
             <h2 className="text-left text-balance text-base md:text-xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
               Web Development
@@ -30,7 +30,7 @@ export function WobbleCardDemo() {
           src="/Sukoon.webp"
           width={500}
           height={500}
-          alt="linear demo image"
+          alt="Web Development showcase"
           className="absolute -right-4 lg:-right-[20%] -bottom-10 object-contain rounded-2xl"
         />
       </WobbleCard>
@@ -41,43 +41,43 @@ export function WobbleCardDemo() {
         <div className="max-w-xs">
           <Link
             className="hover:underline hover:underline-offset-2"
-            href="/work/ui-ux"
+            href="/work"
           >
             <h2 className="text-left text-balance text-base md:text-xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
-              UI/UX Designs
+              Mobile App Development
             </h2>
           </Link>
           <p className="mt-4 mb-2 text-left text-base/6 text-neutral-200">
-            Leveraging my design skills in Figma to build some cool UI screens
-            taking UX into considerations.
+            Building fast, intuitive cross-platform and native mobile
+            applications tailored for iOS and Android.
           </p>
         </div>
         <Image
-          src="/ui-designs.png"
+          src="/mobile-app-dev.jpg"
           width={500}
           height={500}
-          alt="linear demo image"
+          alt="Mobile App Development"
           className="absolute -right-4 lg:-right-[30%] object-contain rounded-2xl"
         />
       </WobbleCard>
       <WobbleCard containerClassName="col-span-1 min-h-[300px] bg-purple-950">
         <Link
           className="hover:underline hover:underline-offset-2 cursor-pointer"
-          href="/work/graphic-design"
+          href="/work"
         >
           <h2 className="max-w-80 text-left text-balance text-base md:text-xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
-            Graphic Design
+            UI/UX Designs
           </h2>
         </Link>
         <p className="mt-4 mb-2 max-w-[26rem] text-left  text-base/6 text-neutral-200">
-          Beautifully crafting any social media poster or carousel or any type
-          of graphic design item.
+          Leveraging my design skills in Figma to build some cool UI screens
+          taking UX into considerations.
         </p>
         <Image
-          src="/graphic-design.png"
+          src="/ui-designs.png"
           width={500}
           height={500}
-          alt="linear demo image"
+          alt="UI/UX Designs"
           className="absolute -right-4 lg:-right-[30%] object-contain rounded-2xl"
         />
       </WobbleCard>
@@ -103,28 +103,28 @@ export function WobbleCardDemo() {
           src="/educateusgpt.png"
           width={500}
           height={500}
-          alt="linear demo image"
+          alt="Software Development showcase"
           className="absolute -right-10 md:-right-[40%] lg:-right-[20%] -bottom-10 object-contain rounded-2xl"
         />
       </WobbleCard>
       <WobbleCard containerClassName="col-span-1 min-h-[300px] bg-rose-900">
         <Link
           className="hover:underline hover:underline-offset-2 cursor-pointer"
-          href="/work/e-invites"
+          href="/work"
         >
           <h2 className="max-w-80 text-left text-balance text-base md:text-xl lg:text-3xl font-semibold tracking-[-0.015em] text-white">
-            E-Invitation Cards/Videos
+            Agentic AI Solutions
           </h2>
         </Link>
         <p className="mt-4 mb-2 max-w-[26rem] text-left  text-base/6 text-neutral-200">
-          Designing mesmerizing cards and videos for Wedding, Birthday and all
-          occasions.
+          Designing and building autonomous AI agents and intelligent workflows
+          that automate complex tasks.
         </p>
         <Image
-          src="/Wedding-Invites.png"
+          src="/agentic-ai.jpg"
           width={500}
           height={500}
-          alt="linear demo image"
+          alt="Agentic AI Solutions"
           className="absolute -right-4 lg:-right-[30%] object-contain rounded-2xl"
         />
       </WobbleCard>

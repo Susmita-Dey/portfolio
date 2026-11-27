@@ -1,10 +1,18 @@
-export const sendEmail = async (formData: FormData) => {
-  const senderName = formData.get("name") as string;
-  const senderEmail = formData.get("email") as string;
-  const senderLocation = formData.get("location") as string;
-  const senderPrice = formData.get("price") as string;
-  const senderCompany = formData.get("company") as string;
-  const senderMessage = formData.get("message") as string;
+export interface SendEmailResult {
+  ok: boolean;
+  error?: string;
+}
+
+export const sendEmail = async (formData: FormData): Promise<SendEmailResult> => {
+  const payload = {
+    name: (formData.get("name") as string) || "",
+    email: (formData.get("email") as string) || "",
+    location: (formData.get("location") as string) || "",
+    price: (formData.get("price") as string) || "",
+    company: (formData.get("company") as string) || "",
+    message: (formData.get("message") as string) || "",
+    website: (formData.get("website") as string) || "",
+  };
 
   try {
     const response = await fetch("/api/sendEmail", {
@@ -12,30 +20,28 @@ export const sendEmail = async (formData: FormData) => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        name: senderName,
-        email: senderEmail,
-        location: senderLocation,
-        price: senderPrice,
-        company: senderCompany,
-        message: senderMessage,
-      }),
+      body: JSON.stringify(payload),
     });
 
-    let data;
+    let data: { error?: string } = {};
     try {
       data = await response.json();
-    } catch (error) {
-      console.error("Error parsing JSON response:", error);
-      data = { error: "Failed to parse response" };
+    } catch {
+      data = { error: "Unexpected response from server." };
     }
 
-    if (response.ok) {
-      console.log("Email sent successfully:", data);
-    } else {
-      console.error("Error sending email:", data.error);
+    if (!response.ok) {
+      return {
+        ok: false,
+        error: data.error || "Failed to send email. Please try again.",
+      };
     }
-  } catch (error) {
-    console.error("Error:", error);
+
+    return { ok: true };
+  } catch {
+    return {
+      ok: false,
+      error: "Network error. Please check your connection and try again.",
+    };
   }
 };

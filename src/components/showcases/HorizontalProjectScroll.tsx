@@ -43,7 +43,7 @@ export const HorizontalProjectScroll = ({ projects }: { projects: ProjectsCard[]
                     src={project.thumbnailUrl}
                     alt={project.title}
                     fill
-                    className="object-cover transition-transform duration-[2000ms] group-hover:scale-105"
+                    className="object-cover transition-transform [transition-duration:2000ms] group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500" />
                 </div>

@@ -54,7 +54,7 @@ export const TypographicHoverReveal = ({ projects }: { projects: ProjectsCard[] 
               >
                 <div className="flex flex-col">
                   <span className="text-white/30 text-sm md:text-base font-mono mb-2 md:mb-4">
-                    0{idx + 1} // {project.purpose}
+                    0{idx + 1} {"//"} {project.purpose}
                   </span>
                   <motion.h2
                     animate={{

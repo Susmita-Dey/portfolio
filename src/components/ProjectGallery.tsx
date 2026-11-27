@@ -35,22 +35,27 @@ const ProjectGallery = ({
       {variant === "awwwards" ? (
         <div className="flex flex-col items-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold text-center text-black dark:text-white mb-6">
-            Selected Work
+            Featured{" "}
+            <span className="text-primary font-serif italic font-semibold">
+              Projects
+            </span>
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-primary to-blue-500 rounded-full"></div>
           <p className="mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl text-center text-lg">
-            Explore case studies of products I&apos;ve built that drove significant business value.
+            Click any project to explore the full case study — challenge, approach, and impact.
           </p>
         </div>
       ) : (
         <div className="flex flex-col items-center mb-16">
-          <h2 className="text-center md:text-5xl text-3xl font-extrabold mb-6 text-black dark:text-white">
+          <h1 className="text-center md:text-5xl text-3xl font-bold mb-6 text-black dark:text-white">
             A curated gallery of{" "}
-            <span className="text-primary">recent and past projects</span>
-          </h2>
+            <span className="text-primary font-serif italic font-normal">
+              recent and past projects
+            </span>
+          </h1>
           <div className="w-24 h-1.5 bg-gradient-to-r from-primary to-blue-500 rounded-full"></div>
           <p className="mt-4 text-neutral-600 dark:text-neutral-400 max-w-2xl text-center text-lg">
-            Explore detailed case studies of digital products I've built, featuring open source, freelance, and side projects that drove significant business value.
+            Explore detailed case studies of digital products I&apos;ve built, featuring open source, freelance, and side projects that drove significant business value.
           </p>
         </div>
       )}
@@ -77,6 +82,7 @@ const ProjectGallery = ({
                   src={project.thumbnailUrl}
                   alt={project.title}
                   fill
+                  unoptimized
                   className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
                 />
                 <motion.div
@@ -109,12 +115,15 @@ const ProjectGallery = ({
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: (idx % 10) * 0.1, ease: "easeOut" }}
-              className="h-full w-full sm:w-96 flex flex-col border border-black/10 dark:border-white/10 rounded-xl bg-white dark:bg-transparent shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
+              transition={{ duration: 0.5, delay: (idx % 6) * 0.08, ease: "easeOut" }}
+              className="group/card relative h-full w-full sm:w-96 flex flex-col rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-950/80 backdrop-blur-sm shadow-[0_12px_30px_-10px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)] hover:-translate-y-2.5 hover:border-primary/50 hover:shadow-[0_24px_48px_-12px_rgba(124,58,237,0.28)] transition-all duration-300 overflow-hidden"
             >
-              {/* Image edge-to-edge at the top */}
-              <div 
-                className="relative w-full h-48 sm:h-56 cursor-pointer group shrink-0" 
+              {/* Top accent gradient bar */}
+              <div className="h-1 w-full bg-gradient-to-r from-primary via-blue-500 to-purple-500 opacity-70 group-hover/card:opacity-100 transition-opacity" />
+
+              {/* Image area */}
+              <div
+                className="relative w-full h-48 sm:h-56 cursor-pointer overflow-hidden shrink-0"
                 onClick={() => setSelectedId(item._id)}
               >
                 <Image
@@ -122,28 +131,38 @@ const ProjectGallery = ({
                   alt={item.title}
                   width={1000}
                   height={1000}
-                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                  unoptimized
+                  className="object-cover w-full h-full group-hover/card:scale-105 transition-transform duration-500"
                 />
-                <motion.div layoutId={`overlay-${item._id}`} className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-                <motion.p 
+                <motion.div
+                  layoutId={`overlay-${item._id}`}
+                  className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-60 group-hover/card:opacity-85 transition-opacity duration-300"
+                />
+                <motion.p
                   layoutId={`purpose-${item._id}`}
-                  className="px-4 py-1.5 absolute text-sm font-semibold rounded-br-lg bg-primary top-0 left-0 text-white shadow-md"
+                  className="px-3 py-1 absolute top-3 left-3 text-xs font-semibold tracking-wide uppercase rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white shadow-md"
                 >
                   {item.purpose}
                 </motion.p>
+                <span className="px-2.5 py-1 absolute top-3 right-3 text-xs font-mono font-bold rounded-full bg-white/15 backdrop-blur-md border border-white/15 text-white">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="absolute bottom-3 left-4 text-xs font-semibold text-white/95 opacity-0 translate-y-2 group-hover/card:opacity-100 group-hover/card:translate-y-0 transition-all duration-300 flex items-center gap-1">
+                  View Case Study ↗
+                </span>
               </div>
 
               {/* Content area with padding */}
               <div className="flex flex-col px-6 py-6 tracking-tight justify-between flex-grow">
                 <div>
-                  <motion.h3 
+                  <motion.h3
                     layoutId={`title-${item._id}`}
-                    className="!m-0 !pb-2 font-bold text-2xl text-black dark:text-white cursor-pointer hover:text-primary transition-colors" 
+                    className="!m-0 !pb-2 font-bold text-2xl text-black dark:text-white cursor-pointer group-hover/card:text-primary transition-colors"
                     onClick={() => setSelectedId(item._id)}
                   >
                     {item.title}
                   </motion.h3>
-                  
+
                   <div className="text-base !m-0 !p-0 font-normal">
                     <p className="lg:text-base font-light line-clamp-3 text-neutral-600 dark:text-neutral-300">
                       {item.description}
@@ -151,20 +170,20 @@ const ProjectGallery = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between mt-6 gap-2">
+                <div className="flex items-center justify-between mt-6 pt-4 border-t border-dashed border-black/10 dark:border-white/10 gap-2">
                   <div className="flex items-center shrink min-w-0">
                     {item.icons.map((icon, index) => (
                       <div
                         key={index}
-                        className="border border-black/10 dark:border-white/20 rounded-full bg-black/5 dark:bg-white/10 w-8 h-8 lg:w-10 lg:h-10 flex justify-center items-center shadow-sm shrink-0"
+                        className="border border-black/10 dark:border-white/20 rounded-full bg-black/5 dark:bg-white/10 w-8 h-8 lg:w-9 lg:h-9 flex justify-center items-center shadow-sm shrink-0"
                         style={{
                           transform: `translateX(-${8 * index}px)`,
-                          zIndex: 10 - index
+                          zIndex: 10 - index,
                         }}
                       >
                         <Image
                           src={icon?.iconUrl}
-                          alt="icon"
+                          alt="Tech stack icon"
                           className="p-2"
                           fill
                           unoptimized
@@ -175,9 +194,9 @@ const ProjectGallery = ({
                   </div>
 
                   <Link href={item.link} target="_blank" rel="noopener noreferrer" className="shrink-0">
-                    <button className="py-2 px-3 lg:px-4 rounded-lg bg-primary hover:bg-primary/90 text-white font-semibold text-xs lg:text-sm flex items-center transition-colors whitespace-nowrap">
-                      Check Live <span className="hidden sm:inline ml-1">Site</span>
-                      <svg className="w-4 h-4 ml-1.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                    <button className="py-2 px-3.5 lg:px-4 rounded-full bg-primary hover:bg-primary/90 text-white font-semibold text-xs lg:text-sm flex items-center transition-all duration-200 hover:scale-105 shadow-md whitespace-nowrap">
+                      Live Site
+                      <svg className="w-3.5 h-3.5 ml-1.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                     </button>
                   </Link>
                 </div>
@@ -221,6 +240,7 @@ const ProjectGallery = ({
                   src={selectedProject.thumbnailUrl}
                   alt={selectedProject.title}
                   fill
+                  unoptimized
                   className="object-cover object-top"
                 />
                 <motion.div 

@@ -7,8 +7,7 @@ const World = dynamic(() => import("./Globe").then((m) => m.World), {
   ssr: false,
 });
 
-const GridGlobe = () => {
-  const globeConfig = {
+const globeConfig = {
     pointSize: 4,
     globeColor: "#062056",
     showAtmosphere: true,
@@ -394,6 +393,7 @@ const GridGlobe = () => {
     },
   ];
 
+const GridGlobe = () => {
   return (
     <div className="flex items-center justify-center absolute -left-5 top-36 w-full h-full">
       <div className="max-w-7xl mx-auto w-full relative overflow-hidden h-full px-4">

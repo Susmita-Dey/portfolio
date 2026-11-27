@@ -18,10 +18,10 @@ export default function TestimonialList({ testimonials }: { testimonials: Testim
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
-          className="border rounded-lg border-black/[0.2] group/canvas-card flex items-center justify-center dark:border-white/[0.2] max-w-md w-full mx-auto p-4 h-full relative bg-white/50 dark:bg-transparent backdrop-blur-sm hover:shadow-xl transition-shadow"
+          className="border rounded-lg border-black/[0.2] group/canvas-card flex items-center justify-center dark:border-white/[0.2] max-w-md w-full mx-auto p-4 h-full relative hover:shadow-xl transition-shadow"
         >
           <div className="flex flex-col px-2">
-            <div className="py-4 border-b sm:h-fit border-black/60 dark:border-white/80">
+            <div className="py-4 border-b border-dotted sm:h-fit border-black/40 dark:border-white/40">
               <p className={`text-sm ${fonts.robotoSlab.className}`}>
                 &quot;{testimonial.quote}&quot;
               </p>
@@ -37,6 +37,7 @@ export default function TestimonialList({ testimonials }: { testimonials: Testim
                   alt={testimonial.client}
                   width={100}
                   height={100}
+                  unoptimized
                   className="rounded-full border-2 border-black/10 dark:border-white/10 p-1 object-cover bg-slate-100 dark:bg-gray-900 w-12 h-12"
                 />
               </div>
@@ -51,7 +52,8 @@ export default function TestimonialList({ testimonials }: { testimonials: Testim
                   {testimonial.social.includes("linkedin") ? (
                     <Link
                       href={testimonial.social}
-                      className="mx-2 text-2xl hover:text-primary transition-colors"
+                      aria-label={`${testimonial.client} on LinkedIn`}
+                      className="mx-2 text-2xl hover:text-primary transition-colors inline-block"
                       target="_blank" rel="noopener noreferrer"
                     >
                       <LinkedInLogoIcon className="text-2xl" />
@@ -59,7 +61,8 @@ export default function TestimonialList({ testimonials }: { testimonials: Testim
                   ) : (
                     <Link
                       href={testimonial.social}
-                      className="mx-2 text-2xl hover:text-primary transition-colors"
+                      aria-label={`${testimonial.client} on Twitter`}
+                      className="mx-2 text-2xl hover:text-primary transition-colors inline-block"
                       target="_blank" rel="noopener noreferrer"
                     >
                       <TwitterLogoIcon className="text-2xl" />

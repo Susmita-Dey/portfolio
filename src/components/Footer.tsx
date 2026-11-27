@@ -16,46 +16,58 @@ const Footer = () => {
       <div className="flex flex-row gap-2 justify-center items-center">
         <Link
           href="mailto:susmitadeybusiness@gmail.com"
-          target="_blank" rel="noopener noreferrer"
-          className="items-start"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Send email to Susmita Dey"
+          className="items-start p-1 rounded-md hover:text-primary transition-colors"
         >
           <MdEmail className="text-2xl" />
         </Link>
         <Link
           href="https://linkedin.com/in/susmitacodes"
-          target="_blank" rel="noopener noreferrer"
-          className="items-start"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Susmita Dey on LinkedIn"
+          className="items-start p-1 rounded-md hover:text-primary transition-colors"
         >
           <IoLogoLinkedin className="text-xl" />
         </Link>
         <Link
           href="https://github.com/Susmita-Dey/"
-          target="_blank" rel="noopener noreferrer"
-          className="items-start"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Susmita Dey on GitHub"
+          className="items-start p-1 rounded-md hover:text-primary transition-colors"
         >
           <IoLogoGithub className="text-xl" />
         </Link>
         <Link
           href="https://www.instagram.com/susmitadeyofficial"
-          target="_blank" rel="noopener noreferrer"
-          className="items-start"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Susmita Dey on Instagram"
+          className="items-start p-1 rounded-md hover:text-primary transition-colors"
         >
           <IoLogoInstagram className="text-xl" />
         </Link>
         <Link
           href="https://x.com/its_SusmitaDey"
-          target="_blank" rel="noopener noreferrer"
-          className="items-start"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Susmita Dey on X (Twitter)"
+          className="items-start p-1 rounded-md hover:text-primary transition-colors"
         >
           <IoLogoTwitter className="text-xl" />
         </Link>
       </div>
-      <span
-        className={`text-base italic text-center font-bold mt-2 mb-5 ${fonts.robotoSlab.className}`}
-      >
-        Built with 💖 using NextJS and Tailwind
+      <span className="text-sm text-center text-neutral-600 dark:text-neutral-400 mt-3 mb-5">
+        Built with 💖 by{" "}
+        <span className="font-signature text-2xl text-primary align-middle mx-1">
+          Susmita Dey
+        </span>{" "}
+        using Next.js &amp; Tailwind
         <br />
-        &copy; {new Date().getFullYear()} Susmita Dey. All rights reserved.
+        &copy; {new Date().getFullYear()} All rights reserved.
       </span>
     </footer>
   );

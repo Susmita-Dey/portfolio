@@ -2,7 +2,9 @@
 import { useState } from "react";
 import { IoCopyOutline } from "react-icons/io5";
 
-import Lottie from "react-lottie";
+import dynamic from "next/dynamic";
+
+const Lottie = dynamic(() => import("react-lottie"), { ssr: false });
 
 import { cn } from "@/lib/utils";
 
@@ -89,7 +91,7 @@ export const BentoGridItem = ({
           {img && (
             <Image
               src={img}
-              alt={img}
+              alt=""
               fill
               unoptimized
               className={cn(imgClassName, "object-cover object-center ")}
@@ -104,7 +106,7 @@ export const BentoGridItem = ({
           {spareImg && (
             <Image
               src={spareImg}
-              alt={spareImg}
+              alt=""
               // width={220}
               // height={220}
               fill
@@ -140,11 +142,13 @@ export const BentoGridItem = ({
           {id === 5 && (
             <div className="mt-5 relative">
               <div
-                className={`absolute -bottom-5 right-0 ${
-                  copied ? "block" : "block"
+                className={`absolute -bottom-5 right-0 pointer-events-none ${
+                  copied ? "block" : "hidden"
                 }`}
               >
-                <Lottie options={defaultOptions} height={200} width={400} />
+                {copied && (
+                  <Lottie options={defaultOptions} height={200} width={400} />
+                )}
               </div>
 
               <MagicButton

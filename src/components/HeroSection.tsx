@@ -14,28 +14,35 @@ const HeroSection = () => {
   return (
     <div className="border-2 rounded-md w-full md:mt-auto -mt-4">
       <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="blue" />
-      <div className="mb-6 mt-2 md:my-6 flex flex-col sm:flex-row justify-between gap-6 px-4 sm:px-12 py-4">
+      <div className="mb-6 mt-2 md:my-6 flex flex-col lg:flex-row justify-between items-center gap-8 px-4 sm:px-12 py-6">
         {/* image */}
-        <div className="border-4 rounded-md w-full sm:w-96 order-2 sm:order-1 mt-4 sm:mt-0">
+        <div className="relative shrink-0 w-full max-w-[340px] lg:w-[360px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-black/10 dark:border-white/15 shadow-2xl order-2 lg:order-2 mt-4 lg:mt-0">
           <Image
-            src="/white-jacket.jpeg"
-            className="h-full w-full object-cover"
-            alt="profile-photo"
-            width={500}
-            height={500}
+            src="/Polished Professional Portrait with Green Blazer.png"
+            className="object-cover object-top"
+            alt="Portrait of Susmita Dey, Full-Stack Developer"
+            fill
+            sizes="(max-width: 1024px) 340px, 360px"
             priority
           />
         </div>
         {/* my name and little about with CTA */}
-        <div className="flex flex-col space-y-4 sm:w-full">
+        <div className="flex flex-col space-y-4 flex-1 min-w-0 order-1 lg:order-1">
           <Badge className="w-[9.5rem]">💼 Available for work</Badge>
-          <h2 className="text-4xl sm:text-6xl lg:text-[4.5rem] font-black tracking-tighter">
-            Hi, I&apos;m Susmita.
-          </h2>
-          <p
-            className={`text-lg sm:text-2xl text-neutral-600 dark:text-neutral-400 max-w-2xl text-balance ${fonts.robotoSlab.className}`}
-          >
-            I engineer scalable, pixel-perfect digital experiences. <br className="hidden sm:block" /> Full-stack developer & Open Source advocate based in <strong>India.</strong>
+          <h1 className="text-4xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-tight">
+            Hi, I&apos;m{" "}
+            <span className="font-signature font-semibold text-primary text-5xl sm:text-7xl lg:text-[5.5rem] tracking-normal">
+              Susmita.
+            </span>
+          </h1>
+          <p className="text-lg sm:text-2xl text-neutral-600 dark:text-neutral-400 max-w-2xl text-balance leading-relaxed">
+            I engineer scalable,{" "}
+            <span className="font-serif italic text-black dark:text-white text-2xl sm:text-3xl">
+              pixel-perfect
+            </span>{" "}
+            digital experiences. <br className="hidden sm:block" /> Full-stack
+            developer &amp; Open Source advocate based in{" "}
+            <strong className="text-black dark:text-white">India.</strong>
           </p>
           <div className="py-8">
             <div className="flex flex-wrap justify-center sm:justify-start items-center gap-8 sm:gap-12">
@@ -90,7 +97,7 @@ const HeroSection = () => {
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 items-center w-full">
-            <Link href="mailto:susmitadeywork@gmail.com" className="w-full sm:w-auto">
+            <Link href="/contact" className="w-full sm:w-auto">
               <Button size="lg" className="w-full sm:w-auto px-8 text-base gap-2">
                 Hire Me! <RocketIcon className="text-xl animate-bounce" />
               </Button>

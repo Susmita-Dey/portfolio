@@ -6,6 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/api/", "/pay"],
       },
     ],
     sitemap: "https://susmitadey.vercel.app/sitemap.xml",

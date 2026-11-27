@@ -37,11 +37,11 @@ export default function HomePageContact() {
     <section className="flex flex-col gap-4 items-center justify-center w-full">
       <h2 className="font-bold md:text-5xl text-3xl py-10">
         Need a{" "}
-        <span className={`text-primary ${fonts.robotoSlab.className}`}>
+        <span className="text-primary font-serif italic font-semibold">
           Developer
         </span>{" "}
         or a{" "}
-        <span className={`text-primary ${fonts.robotoSlab.className}`}>
+        <span className="text-primary font-serif italic font-semibold">
           Designer?
         </span>
       </h2>
@@ -49,11 +49,11 @@ export default function HomePageContact() {
         <div className="flex flex-col relative border-2 rounded-lg p-8 w-full">
           <p className="text-xl font-medium">Shoot me an email</p>
           <div
-            className={`absolute -bottom-5 right-0 ${
-              copied ? "block" : "block"
+            className={`absolute -bottom-5 right-0 pointer-events-none ${
+              copied ? "block" : "hidden"
             }`}
           >
-            <Lottie options={defaultOptions} height={200} width={400} />
+            {copied && <Lottie options={defaultOptions} height={200} width={400} />}
           </div>
 
           <MagicButton

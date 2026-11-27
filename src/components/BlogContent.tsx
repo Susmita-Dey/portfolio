@@ -1,9 +1,9 @@
 "use client";
-import 'highlight.js/styles/github-dark.css'; // Add your preferred style
-import React, { useEffect, useRef } from 'react';
-import DOMPurify from 'isomorphic-dompurify';
-import CopyCodeButton from './CopyCodeButton';
-import { Root } from 'react-dom/client';
+import "highlight.js/styles/github-dark.css";
+import React, { useEffect, useMemo, useRef } from "react";
+import CopyCodeButton from "./CopyCodeButton";
+import { sanitizeBlogHtml } from "@/utils/slugify";
+import type { Root } from "react-dom/client";
 
 interface BlogContentProps {
   html: string;
@@ -12,96 +12,95 @@ interface BlogContentProps {
 const BlogContent: React.FC<BlogContentProps> = ({ html }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const rootsRef = useRef<Root[]>([]);
-  
-  // Sanitize HTML string to prevent XSS
-  DOMPurify.addHook('afterSanitizeAttributes', function (node) {
-    if (node.tagName === 'A' && node.getAttribute('target') === '_blank') {
-      node.setAttribute('rel', 'noopener noreferrer');
-    }
-  });
 
-  const cleanHtml = DOMPurify.sanitize(html, {
-    ADD_TAGS: ['iframe'], // Allow iframes for youtube/codepen embeds if needed
-    ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling']
-  });
-  
+  const cleanHtml = useMemo(() => sanitizeBlogHtml(html), [html]);
+
   useEffect(() => {
-    // Clear previous roots when component remounts or html changes
-    rootsRef.current.forEach(root => root.unmount());
+    let isCancelled = false;
+
+    rootsRef.current.forEach((root) => root.unmount());
     rootsRef.current = [];
 
     const highlightCodeBlocks = async () => {
       if (!containerRef.current) return;
-      
+
       try {
-        const hljs = await import('highlight.js');
-        const codeBlocks = containerRef.current.querySelectorAll('pre code');
-        const { createRoot } = await import('react-dom/client');
-        
+        const [hljs, { createRoot }] = await Promise.all([
+          import("highlight.js"),
+          import("react-dom/client"),
+        ]);
+
+        if (isCancelled || !containerRef.current) return;
+
+        const codeBlocks = containerRef.current.querySelectorAll("pre code");
+
         codeBlocks.forEach((block) => {
-          // Type assertion for HTMLElement
           const codeElement = block as HTMLElement;
           hljs.default.highlightElement(codeElement);
-          
+
           const preElement = codeElement.parentElement;
           if (!preElement) return;
-          
-          // Add language class
+
           const language = Array.from(codeElement.classList)
-            .find(cls => cls.startsWith('language-'))
-            ?.replace('language-', '');
-            
+            .find((cls) => cls.startsWith("language-"))
+            ?.replace("language-", "");
+
           if (language) {
             preElement.dataset.language = language;
           }
 
-          // Check if copy button already exists
-          if (preElement.querySelector('.copy-code-wrapper')) return;
-          
-          // Create button container
-          const copyButtonWrapper = document.createElement('div');
-          copyButtonWrapper.className = 'copy-code-wrapper';
-          
-          // Create mount point with unique ID
-          const mountPoint = document.createElement('div');
-          mountPoint.className = 'copy-code-mount';
-          copyButtonWrapper.appendChild(mountPoint);
-          
-          // Insert at beginning of pre element
-          preElement.insertBefore(copyButtonWrapper, preElement.firstChild);
-          
-          // Render React component
-          const codeText = codeElement.textContent || '';
+          if (preElement.querySelector(".code-block-header")) return;
+
+          const header = document.createElement("div");
+          header.className = "code-block-header";
+
+          const leftGroup = document.createElement("div");
+          leftGroup.className = "code-block-header-left";
+          leftGroup.innerHTML = `<span class="code-dot code-dot-red"></span><span class="code-dot code-dot-yellow"></span><span class="code-dot code-dot-green"></span>${
+            language ? `<span class="code-lang-badge">${language}</span>` : ""
+          }`;
+
+          const mountPoint = document.createElement("div");
+          mountPoint.className = "copy-code-mount";
+
+          header.appendChild(leftGroup);
+          header.appendChild(mountPoint);
+
+          preElement.insertBefore(header, preElement.firstChild);
+
+          const codeText = codeElement.textContent || "";
           const root = createRoot(mountPoint);
           root.render(<CopyCodeButton code={codeText} />);
-          
-          // Save root for cleanup
+
           rootsRef.current.push(root);
         });
       } catch (error) {
-        console.error('Error highlighting code blocks:', error);
+        console.error("Error highlighting code blocks:", error);
       }
     };
-    
+
     highlightCodeBlocks();
-    
+
     return () => {
-      // Unmount all roots to prevent memory leaks
-      rootsRef.current.forEach(root => {
+      isCancelled = true;
+      const rootsToUnmount = rootsRef.current;
+      rootsRef.current = [];
+      rootsToUnmount.forEach((root) => {
         setTimeout(() => {
           try {
             root.unmount();
-          } catch(e) {}
+          } catch {
+            // Ignore already unmounted root
+          }
         }, 0);
       });
-      rootsRef.current = [];
     };
   }, [cleanHtml]);
-  
+
   return (
-    <div 
-      ref={containerRef} 
-      className="blog-post" 
+    <div
+      ref={containerRef}
+      className="blog-post"
       dangerouslySetInnerHTML={{ __html: cleanHtml }}
     />
   );

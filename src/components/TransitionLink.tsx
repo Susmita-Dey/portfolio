@@ -1,38 +1,35 @@
 "use client";
 
-import { animatePageOut } from "@/utils/animations";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 
 interface Props {
   href: string;
   label: string;
+  onNavigate?: () => void;
 }
 
-const TransitionLink = ({ href, label }: Props) => {
-  const router = useRouter();
-  const pathname = usePathname();
+const TransitionLink = ({ href, label, onNavigate }: Props) => {
+  const isExternal = /^https?:\/\//.test(href);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // Check if external link
-    const isExternal =
-      /^https?:\/\//.test(href) && !href.includes(window.location.hostname);
-    if (isExternal) {
-      e.preventDefault();
-      window.open(href, "_blank");
-      return;
-    }
-    if (pathname !== href) {
-      e.preventDefault();
-      animatePageOut(href, router);
-    }
-  };
+  if (isExternal) {
+    return (
+      <a
+        className="text-lg font-mono dark:text-white text-neutral-900 hover:text-primary hover:dark:text-primary"
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => onNavigate?.()}
+      >
+        {label}
+      </a>
+    );
+  }
 
   return (
     <Link
       className="text-lg font-mono dark:text-white text-neutral-900 hover:text-primary hover:dark:text-primary"
       href={href}
-      onClick={handleClick}
+      onClick={() => onNavigate?.()}
       prefetch={true}
     >
       {label}

@@ -1,12 +1,26 @@
 import React from "react";
 import { MdWork, MdVolunteerActivism } from "react-icons/md";
 import { GiTakeMyMoney } from "react-icons/gi";
-import { Inter, Roboto_Slab } from "next/font/google";
+import {
+  DM_Sans,
+  Great_Vibes,
+  Instrument_Serif,
+  Space_Grotesk,
+} from "next/font/google";
 
-const robotoSlab = Roboto_Slab({ subsets: ["latin"] });
-const inter = Inter({ subsets: ["latin"] });
+const robotoSlab = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+const inter = DM_Sans({ subsets: ["latin"] });
+const display = Space_Grotesk({ subsets: ["latin"] });
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+});
 
-export const fonts = { inter, robotoSlab };
+export const fonts = { inter, robotoSlab, display, greatVibes };
 
 export const skillsStack = [
   "HTML5",
@@ -73,7 +87,7 @@ export const experiencesData = [
     companyPage: "https://www.instagram.com/happy_turtle_yoga",
     location: "Remote, India",
     description:
-    "Designed social media content including posters, carousels, and infographics using Figma and Canva. Edited yoga videos for Instagram.",
+      "Designed social media content including posters, carousels, and infographics using Figma and Canva. Edited yoga videos for Instagram.",
     icon: React.createElement(MdWork),
     date: "Feb 2024 - Apr 2024",
   },

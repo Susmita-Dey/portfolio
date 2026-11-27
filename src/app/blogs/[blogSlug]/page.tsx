@@ -86,8 +86,32 @@ export default async function BlogPage({
     ? blog.comments.edges.map((e: { node: Comment }) => e.node)
     : [];
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blog.title,
+    description: blog.seo?.description || blog.subtitle || blog.title,
+    datePublished: blog.publishedAt,
+    url: `https://susmitadey.vercel.app/blogs/${blogSlug}`,
+    ...(blog.coverImage?.url ? { image: blog.coverImage.url } : {}),
+    author: {
+      "@type": "Person",
+      name: blog.author?.name || "Susmita Dey",
+      url: "https://susmitadey.vercel.app",
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Susmita Dey",
+      url: "https://susmitadey.vercel.app",
+    },
+  };
+
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-8 w-full pt-28 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <div className="max-w-4xl mx-auto flex flex-col items-center text-center mb-10">
         <Link
           href="/blogs"
@@ -163,6 +187,7 @@ export default async function BlogPage({
           </span>
           <BlogEngagement
             slug={blogSlug}
+            title={blog.title}
             hashnodeViews={blog.views || 0}
             hashnodeLikes={blog.reactionCount || 0}
             commentCount={comments.length}

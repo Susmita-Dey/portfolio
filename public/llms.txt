@@ -1,0 +1,41 @@
+# Susmita Dey — Full-Stack Developer, Mobile App Builder, UI/UX Designer & Agentic AI Engineer
+
+> Portfolio of Susmita Dey, an India-based software engineer, designer, and freelancer building scalable web apps, cross-platform mobile apps, UI/UX systems, and autonomous Agentic AI solutions for global clients and teams.
+
+## Quick Facts
+- **Name**: Susmita Dey
+- **Role**: Full-Stack Developer, Mobile App Developer, UI/UX Designer & Agentic AI Engineer
+- **Location**: India (working with clients and teams worldwide)
+- **Track Record**: 5+ Internships, 10+ Clients Served, 25+ Developers Mentored
+- **Availability**: Open to full-time engineering roles and select freelance / consulting engagements
+
+## Services
+- **Web Development**: High-performance Next.js, React, TypeScript, and headless CMS web applications.
+- **Mobile App Development**: Fast, intuitive cross-platform and native iOS & Android applications (React Native, Flutter).
+- **UI/UX Designs**: User-centered product design, wireframes, design systems, and prototypes in Figma.
+- **Software Development**: Full-stack systems, APIs, backend automation, and custom tools.
+- **Agentic AI Solutions**: Autonomous AI agents, tool-calling workflows, and intelligent business automation.
+
+## Core Tech Stack
+- **Frontend**: Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Three.js, GSAP
+- **Mobile**: React Native, Flutter
+- **Backend & Data**: Node.js, Python, Django, GraphQL, Sanity CMS, MongoDB, PostgreSQL
+- **Design**: Figma, Canva, Design Systems
+
+## Key Pages
+- [Home](https://susmitadey.vercel.app/): Overview, experience, featured projects, testimonials, and booking CTA
+- [Work & Case Studies](https://susmitadey.vercel.app/work): Curated portfolio with interactive case study breakdowns
+- [Services](https://susmitadey.vercel.app/services): Web, Mobile, UI/UX, Software Engineering, and Agentic AI services
+- [Tech Blogs](https://susmitadey.vercel.app/blogs): Engineering articles, tutorials, and deep dives
+- [About](https://susmitadey.vercel.app/about): Background, education, and community mentorship
+- [Contact](https://susmitadey.vercel.app/contact): Project inquiry form and direct links
+
+## Direct Contact & Verified Profiles
+- **Book a 15-min Discovery Call**: https://cal.com/susmitadey
+- **Mentorship**: https://topmate.io/susmita
+- **Business Email**: susmitadeybusiness@gmail.com
+- **Hiring / HR Email**: susmitadeywork@gmail.com
+- **GitHub**: https://github.com/Susmita-Dey/
+- **LinkedIn**: https://linkedin.com/in/susmitacodes
+- **X (Twitter)**: https://x.com/its_SusmitaDey
+- **Hashnode**: https://susmitadey.hashnode.dev/
